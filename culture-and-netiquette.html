@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Culture and Netiquette in the Digital Age</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --room: #120c0b;
+    --velvet: #6e1826;
+    --paper: #f4ecdc;
+    --card: #faf6ec;
+    --ink: #241810;
+    --muted: #5e5146;
+    --line: #ddcbb0;
+    --gold: #c6a15b;
+    --gold-bright: #e8d5a3;
+    --burgundy: #8e2434;
+    --olive: #3e5240;
+    --stone: #8a4030;
+    --bronze: #7a5824;
+    --pine: #1c2744;
+    --accent: var(--burgundy);
+    --text: clamp(1.05rem, 1.45vw, 1.35rem);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(140, 42, 54, 0.45), transparent 46%),
+      radial-gradient(ellipse at 100% 100%, rgba(120, 84, 36, 0.22), transparent 42%),
+      var(--room);
+    font-family: "EB Garamond", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: var(--text);
+    line-height: 1.4;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  h1, h2, h3, p { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #e4c9a4; color: var(--ink); }
+  :focus-visible { outline: 1px solid var(--gold-bright); outline-offset: 3px; }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background: radial-gradient(ellipse at center, transparent 52%, rgba(8, 4, 4, 0.42) 100%);
+  }
+
+  #deck { height: 100dvh; position: relative; }
+
+  .slide {
+    display: none;
+    height: 100dvh;
+    padding: clamp(3.1rem, 6.5vh, 4.2rem) clamp(1.3rem, 4vw, 3.4rem) clamp(5rem, 9vh, 6rem);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(110, 24, 38, 0.28), transparent 52%),
+      var(--room);
+  }
+  .slide.is-active { display: flex; align-items: center; justify-content: center; }
+  .slide::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    inset: 0.55rem;
+    border: 1px solid rgba(232, 213, 163, 0.55);
+    box-shadow: inset 0 0 0 5px rgba(146, 104, 42, 0.28);
+  }
+
+  body[data-tone="opening"],
+  .slide[data-tone="opening"] { --accent: var(--burgundy); }
+  body[data-tone="exchange"],
+  .slide[data-tone="exchange"] { --accent: var(--stone); }
+  body[data-tone="trends"],
+  .slide[data-tone="trends"] { --accent: var(--bronze); }
+  body[data-tone="heritage"],
+  .slide[data-tone="heritage"] { --accent: var(--pine); }
+  body[data-tone="coda"],
+  .slide[data-tone="coda"] { --accent: var(--burgundy); }
+
+  .inner {
+    width: min(1080px, 100%);
+    position: relative;
+    z-index: 1;
+  }
+  .slide:not(.plate) .inner {
+    background:
+      linear-gradient(180deg, rgba(255, 250, 240, 0.7), transparent 22%),
+      var(--paper);
+    padding: clamp(1.15rem, 2.2vh, 1.7rem) clamp(1.25rem, 2.4vw, 2.15rem);
+    max-height: calc(100dvh - 8rem);
+    overflow: auto;
+    border: 1px solid #f7efdf;
+    box-shadow:
+      0 0 0 1px #f6edd8,
+      0 0 0 3px #5a3d1c,
+      0 0 0 14px #c9a45e,
+      0 0 0 16px #5a3d1c,
+      0 18px 40px rgba(0, 0, 0, 0.4);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+  }
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(12, 8, 8, 0.18) 0%, rgba(12, 8, 8, 0.28) 42%, rgba(12, 8, 8, 0.78) 100%);
+  }
+  .slide[data-scene="evening"] .scene { background-image: url("images/evening.jpg"); background-position: center 22%; }
+  .slide[data-scene="ceremony"] .scene { background-image: url("images/ceremony.jpg"); background-position: center 35%; }
+  .slide[data-scene="opera"] .scene { background-image: url("images/opera.jpg"); background-position: center 30%; }
+  .slide[data-scene="gallery"] .scene { background-image: url("images/gallery.jpg"); background-position: center 40%; }
+  .slide[data-scene="house"] .scene { background-image: url("images/house.jpg"); background-position: center 45%; }
+  .slide.plate.is-active { align-items: flex-end; }
+  .slide.plate { color: #f6efe2; background: #100c0b; }
+  .slide.plate .inner {
+    width: min(880px, 100%);
+    margin-bottom: 0.35rem;
+    padding: 1.35rem 1.6rem 1.2rem;
+    background: linear-gradient(180deg, rgba(22, 14, 12, 0.22), rgba(10, 7, 6, 0.78));
+    border: 1px solid rgba(232, 213, 163, 0.88);
+    box-shadow:
+      0 0 0 6px rgba(120, 82, 36, 0.45),
+      0 16px 40px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(2px);
+  }
+  .slide.plate .kicker { color: var(--gold-bright); }
+  .slide.plate .display,
+  .slide.plate h2,
+  .slide.plate .closing { color: #f7f1e4; }
+  .slide.plate .display .h-sub,
+  .slide.plate .numeral { color: var(--gold-bright); }
+  .slide.plate .sub,
+  .slide.plate .epigraph,
+  .slide.plate .hint,
+  .slide.plate .sources { color: rgba(246, 239, 226, 0.88); }
+  .slide.plate .begin { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
+  .slide.plate .begin:hover { color: #fff; border-bottom-color: #fff; }
+  .slide.plate .monogram {
+    color: var(--gold-bright);
+    border-color: var(--gold-bright);
+    outline-color: rgba(232, 213, 163, 0.7);
+  }
+  .slide.plate .rule,
+  .slide.plate .rule i { color: var(--gold-bright); border-color: var(--gold-bright); }
+  .slide.plate .rule::before,
+  .slide.plate .rule::after { background: var(--gold-bright); }
+  .rooms {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.55rem;
+    margin: 0 0 0.85rem;
+  }
+  .rooms figure {
+    margin: 0;
+    height: 4.1rem;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #e4cc8e;
+    box-shadow: 0 0 0 1px #5c3e1c, 0 0 0 4px #b8893e;
+  }
+  .rooms figure:nth-child(1) { background-position: center 28%; }
+  .rooms figure:nth-child(2) { background-position: center 42%; }
+  .rooms figure:nth-child(3) { background-position: center 18%; }
+  .rooms figure:nth-child(4) { background-position: 68% center; }
+  .rooms figure:nth-child(5) { background-position: center 42%; }
+  .slide.is-active .inner { animation: rise 0.5s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .kicker {
+    font-family: Cinzel, "Times New Roman", serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
+  }
+  .display {
+    font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.7rem, 6vw, 5.15rem);
+    line-height: 0.92;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .display .h-sub {
+    display: block;
+    margin-top: 0.28em;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.62em;
+    color: var(--burgundy);
+    letter-spacing: 0;
+  }
+  h2 {
+    font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    line-height: 1.02;
+    margin: 0 0 0.45em;
+  }
+  .lede {
+    font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+    color: var(--muted);
+    margin: 0;
+    max-width: 40rem;
+  }
+  .center { text-align: center; }
+  .center .lede, .center .kicker { margin-left: auto; margin-right: auto; }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 1.15rem auto;
+    max-width: 16rem;
+    color: var(--gold);
+  }
+  .rule::before, .rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--gold);
+  }
+  .rule i {
+    width: 0.42rem;
+    height: 0.42rem;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+    display: block;
+  }
+
+  .monogram {
+    width: 4.4rem;
+    height: 4.4rem;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--burgundy);
+    border-radius: 50%;
+    outline: 1px solid var(--gold);
+    outline-offset: -0.42rem;
+    display: grid;
+    place-items: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: var(--burgundy);
+  }
+
+  .sub {
+    margin: 0.35rem auto 0;
+    max-width: 34rem;
+    font-style: italic;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    color: var(--muted);
+  }
+  .begin {
+    margin-top: 1.35rem;
+    font-family: Cinzel, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    border-bottom: 1px solid var(--burgundy);
+    padding-bottom: 0.15rem;
+  }
+  .begin:hover { color: var(--ink); border-color: var(--ink); }
+  .hint {
+    margin: 1rem 0 0;
+    font-family: Cinzel, serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .thesis {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3vw, 2.45rem);
+    line-height: 1.18;
+    margin: 0 0 1rem;
+    max-width: 22em;
+  }
+  .thesis::first-letter {
+    font-style: normal;
+    font-size: 3.1em;
+    float: left;
+    line-height: 0.75;
+    padding: 0.06em 0.08em 0 0;
+    color: var(--burgundy);
+  }
+  .closing {
+    margin: 0.15rem auto 0;
+    max-width: 16em;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2.5rem;
+    margin-top: 0.4rem;
+  }
+  .split h3 {
+    font-family: Cinzel, serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 0.35rem;
+    color: var(--accent);
+  }
+  .split p { margin: 0; }
+  .note {
+    margin: 1rem 0 0;
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    text-align: left;
+    padding: 0.72rem 0.2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc button:hover { background: rgba(122, 48, 48, 0.04); }
+  .toc .num {
+    font-family: Cinzel, serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--burgundy);
+  }
+  .toc .name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1;
+  }
+  .toc .where {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1rem, 3vw, 2.4rem);
+    align-items: center;
+  }
+  .numeral {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(6.5rem, 16vw, 11rem);
+    line-height: 0.75;
+    color: var(--accent);
+  }
+  .epigraph {
+    margin: 0.8rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.25;
+    max-width: 18em;
+  }
+
+  .ledger {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+  }
+  .ledger caption {
+    text-align: left;
+    font-family: Cinzel, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
+    caption-side: top;
+  }
+  .ledger th {
+    font-family: Cinzel, serif;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.45rem 0.7rem 0.55rem 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .ledger td {
+    padding: 0.62rem 0.7rem 0.62rem 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+    font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+  }
+  .ledger td:first-child { color: var(--muted); width: 46%; }
+
+  .explore {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.8fr) 1.4fr;
+    gap: 1.25rem 1.75rem;
+    align-items: stretch;
+  }
+  .choices { display: flex; flex-direction: column; gap: 0.4rem; }
+  .spec {
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    background: transparent;
+  }
+  .spec:hover { background: rgba(122, 48, 48, 0.04); }
+  .spec[aria-pressed="true"] {
+    border-left-color: var(--accent);
+    background: rgba(122, 48, 48, 0.05);
+  }
+  .spec small {
+    display: block;
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .spec strong {
+    display: block;
+    margin-top: 0.12rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.15rem 1.3rem 1.2rem;
+    min-height: 100%;
+  }
+  .panel.is-on { display: block; }
+  .panel h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 500;
+    margin: 0 0 0.35rem;
+  }
+  .panel p { margin: 0.35rem 0 0; }
+  .manners {
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    color: var(--burgundy);
+  }
+
+  .book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(90, 62, 36, 0.25) 50%, transparent calc(50% + 0.5px)),
+      var(--card);
+  }
+  .page { padding: 1.1rem 1.35rem 1.2rem; }
+  .page h3 {
+    font-family: Cinzel, serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 0.55rem;
+  }
+  .polite h3 { color: var(--olive); }
+  .careless h3 { color: var(--burgundy); }
+  .page ul { list-style: none; margin: 0; padding: 0; }
+  .page li {
+    position: relative;
+    padding: 0.48rem 0 0.48rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .page li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.78rem;
+    width: 0.34rem;
+    height: 0.34rem;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .polite li { color: var(--olive); }
+  .careless li { color: var(--burgundy); }
+  .page li span { color: var(--ink); }
+
+  .railway {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: relative;
+    margin: 0.3rem 0 0.9rem;
+  }
+  .railway::before {
+    content: "";
+    position: absolute;
+    top: 1.22rem;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: var(--line);
+  }
+  .stop { text-align: center; position: relative; z-index: 1; }
+  .step {
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--paper);
+    font-family: Cinzel, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .step[aria-pressed="true"] {
+    background: var(--accent);
+    color: #f6f0e4;
+  }
+  .stop span {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: Cinzel, serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .step-panel { display: none; max-width: 40rem; }
+  .step-panel.is-on { display: block; }
+  .step-panel h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+    margin: 0 0 0.25rem;
+  }
+  .step-panel p { margin: 0; font-size: clamp(1.12rem, 1.6vw, 1.35rem); }
+
+  .pressures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem 1.4rem;
+  }
+  .pressure {
+    padding: 0.85rem 0 0.2rem;
+    border-top: 1px solid var(--ink);
+  }
+  .pressure h3 {
+    margin: 0 0 0.25rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+  }
+  .pressure p { margin: 0; color: var(--muted); }
+
+  .duties {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .duty {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0.9rem 0.95rem 1rem;
+    min-height: 100%;
+  }
+  .duty[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: #f7f1e3;
+  }
+  .duty small {
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .duty strong {
+    display: block;
+    margin: 0.3rem 0 0.25rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 500;
+  }
+  .duty span { color: var(--muted); font-size: 0.98rem; }
+  .duty-note {
+    display: none;
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    max-width: 46rem;
+    font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  }
+  .duty-note.is-on { display: block; }
+
+  .keepers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+  .keeper {
+    border-top: 1px solid var(--ink);
+    padding-top: 0.7rem;
+  }
+  .keeper .cat {
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .keeper h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.55rem;
+    margin: 0.2rem 0 0.35rem;
+    line-height: 1.05;
+  }
+  .keeper p { margin: 0; font-size: 1.02rem; }
+
+  .rules {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 2rem;
+  }
+  .rules li {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.45rem;
+    align-items: baseline;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.1;
+  }
+  .rules b {
+    font-family: Cinzel, serif;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--burgundy);
+  }
+
+  .questions { list-style: none; margin: 0.2rem 0 0; padding: 0; }
+  .questions li {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .questions b {
+    font-family: Cinzel, serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--burgundy);
+  }
+
+  .sources {
+    list-style: none;
+    margin: 1.1rem auto 0;
+    padding: 0;
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .sources li { padding: 0.12rem 0; }
+
+  .running, .folio {
+    position: absolute;
+    top: 1.15rem;
+    z-index: 8;
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+  .running { left: clamp(1.5rem, 4vw, 2.4rem); }
+  .folio { right: clamp(1.5rem, 4vw, 2.4rem); }
+  .folio em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.85rem;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 1.2rem;
+  }
+  .dock-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .nav-btn, .text-btn {
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  .nav-btn {
+    border: 1px solid rgba(232, 213, 163, 0.55);
+    background: rgba(18, 12, 11, 0.72);
+    padding: 0.42rem 0.7rem;
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--gold-bright); color: #fff; }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .text-btn { border-bottom: 1px solid transparent; padding: 0.2rem; }
+  .text-btn:hover { border-bottom-color: var(--gold-bright); color: #fff; }
+  .chapter-name {
+    min-width: 8rem;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-bright);
+  }
+  .ticks { display: flex; align-items: center; gap: 0.28rem; }
+  .tick {
+    width: 0.85rem;
+    height: 2px;
+    background: rgba(232, 213, 163, 0.35);
+    display: block;
+  }
+  .tick.gap { margin-left: 0.45rem; }
+  .tick[aria-current="true"] {
+    width: 1.7rem;
+    background: var(--accent);
+  }
+
+  .contents {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(8, 5, 4, 0.62);
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+  }
+  .contents[hidden] { display: none !important; }
+  .contents-card {
+    width: min(680px, 100%);
+    max-height: min(82dvh, 760px);
+    overflow: auto;
+    background: var(--paper);
+    border: 1px solid #f3e6c8;
+    outline: 7px solid #c6a15b;
+    outline-offset: 0;
+    box-shadow: 0 0 0 8px #5c3e1c, 0 22px 50px rgba(0, 0, 0, 0.45);
+    padding: 1.3rem 1.4rem 1.1rem;
+  }
+  .contents-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .contents-card h2 {
+    font-size: 2rem;
+    margin: 0;
+  }
+  .group-label {
+    margin: 0.85rem 0 0.15rem;
+    font-family: Cinzel, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+  .index-list { list-style: none; margin: 0; padding: 0; }
+  .index-list button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    padding: 0.32rem 0;
+    border-bottom: 1px solid rgba(203, 187, 160, 0.7);
+    font-size: 1.08rem;
+  }
+  .index-list button:hover { color: var(--burgundy); }
+  .index-list em { font-style: normal; color: var(--muted); font-family: Cinzel, serif; font-size: 0.66rem; letter-spacing: 0.12em; }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 860px) {
+    .split, .book, .explore, .pressures, .duties, .keepers, .rules, .chapter-grid, .rooms {
+      grid-template-columns: 1fr;
+    }
+    .rooms { grid-template-columns: repeat(5, 1fr); }
+    .numeral { font-size: 5.5rem; }
+    .toc button { grid-template-columns: 2.4rem 1fr; }
+    .toc .where { display: none; }
+    .railway { grid-template-columns: repeat(5, 1fr); }
+    .stop span { letter-spacing: 0.04em; font-size: 0.55rem; }
+    .chapter-name { display: none; }
+  }
+  @media (max-height: 740px) {
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .keeper p, .pressure p, .note { font-size: 0.95rem; }
+    .page li { padding-top: 0.32rem; padding-bottom: 0.32rem; }
+    .questions li, .rules li { padding-top: 0.32rem; padding-bottom: 0.32rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.is-active .inner { animation: none; }
+  }
+  @media print {
+    .vignette, .dock, .running, .folio, .contents { display: none !important; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      height: auto;
+      min-height: 100vh;
+    }
+    .panel, .step-panel, .duty-note { display: block !important; margin-top: 0.6rem; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+<div class="vignette" aria-hidden="true"></div>
+<p class="running">Culture &amp; Netiquette</p>
+<p class="folio" id="folio">Leaf <em>01</em> / 16</p>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<div id="deck">
+  <section class="slide plate is-active" data-scene="evening" data-tone="opening" data-chapter="Opening">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="inner center">
+      <div class="monogram" aria-hidden="true">C&amp;N</div>
+      <p class="kicker">University Seminar · MMXXVI</p>
+      <h1 class="display">Culture and Netiquette<span class="h-sub">in the Digital Age</span></h1>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="sub">How culture travels now — across networks, feeds, and archives — and the manners that should travel with it.</p>
+      <p>
+        <button class="begin" data-go="1">Begin the lecture</button>
+      </p>
+      <p class="hint">Arrows turn the page · C contents · F full screen</p>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="opening" data-chapter="Opening">
+    <div class="inner">
+      <p class="kicker">The word, and the work</p>
+      <p class="thesis">Technology made cultural contact ordinary. Netiquette is how we keep that contact from becoming careless.</p>
+      <div class="split">
+        <div>
+          <h3>Culture</h3>
+          <p>The meanings, customs, arts, and languages a people inherit and remake. It lives in kitchens, prayers, jokes, songs, and the way a holiday is kept.</p>
+        </div>
+        <div>
+          <h3>Netiquette</h3>
+          <p>Network joined to etiquette: the habits that keep a shared digital space fair. How we behave when another culture arrives on our screen — and when ours leaves home.</p>
+        </div>
+      </div>
+      <p class="note">The duty is older than the apps. In 1995 the Netiquette Guidelines (RFC 1855) already asked users of a shared network to be considerate. The network is larger now. The duty is the same, and the cultural stakes are higher.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="opening" data-chapter="Contents">
+    <div class="inner">
+      <p class="kicker">Map of the lecture</p>
+      <h2>Three movements, then a code</h2>
+      <div class="rooms" aria-hidden="true">
+        <figure style="background-image:url('images/evening.jpg')"></figure>
+        <figure style="background-image:url('images/ceremony.jpg')"></figure>
+        <figure style="background-image:url('images/opera.jpg')"></figure>
+        <figure style="background-image:url('images/gallery.jpg')"></figure>
+        <figure style="background-image:url('images/house.jpg')"></figure>
+      </div>
+      <ol class="toc">
+        <li><button data-go="3"><span class="num">I</span><span class="name">Cultural exchange</span><span class="where">Technology and contact</span></button></li>
+        <li><button data-go="7"><span class="num">II</span><span class="name">Cultural trends</span><span class="where">What the feed rewards</span></button></li>
+        <li><button data-go="10"><span class="num">III</span><span class="name">Cultural heritage</span><span class="where">What an archive can keep</span></button></li>
+        <li><button data-go="13"><span class="num">IV</span><span class="name">A code of netiquette</span><span class="where">Six manners</span></button></li>
+        <li><button data-go="14"><span class="num">V</span><span class="name">Questions for the room</span><span class="where">Seminar</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide plate" data-scene="ceremony" data-tone="exchange" data-chapter="Exchange">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">First movement</p>
+      <div class="chapter-grid">
+        <p class="numeral">I</p>
+        <div>
+          <h2>The impact of technology on cultural exchange</h2>
+          <p class="epigraph">Distance shrank. Audiences multiplied. Context did not always survive the trip.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="exchange" data-chapter="Exchange">
+    <div class="inner">
+      <p class="kicker">What changed on the road</p>
+      <h2>More contact. A thinner parcel.</h2>
+      <p class="lede">A song, a recipe, or a grandparent’s voice can cross a border before the traveller does. These are real gains. Beside them, something is often left behind.</p>
+      <table class="ledger">
+        <caption>Cultural exchange, before platforms and after</caption>
+        <thead>
+          <tr><th>The old road</th><th>The new road</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The sender’s name stayed on the letter</td><td>A username can outrun the person</td></tr>
+          <tr><td>The audience was small and imagined</td><td>The audience is unknown, and huge</td></tr>
+          <tr><td>The journey took weeks</td><td>The journey takes a moment</td></tr>
+          <tr><td>Context travelled with the object</td><td>The clip often arrives alone</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="exchange" data-chapter="Exchange">
+    <div class="inner">
+      <p class="kicker">Choose a specimen</p>
+      <h2>Three things that travel</h2>
+      <div class="explore" id="specimens">
+        <div class="choices" role="group" aria-label="Specimens of exchange">
+          <button class="spec" data-spec="phrase" aria-pressed="true"><small>01</small><strong>A phrase</strong></button>
+          <button class="spec" data-spec="recipe" aria-pressed="false"><small>02</small><strong>A recipe</strong></button>
+          <button class="spec" data-spec="melody" aria-pressed="false"><small>03</small><strong>A melody</strong></button>
+        </div>
+        <div>
+          <article class="panel is-on" data-panel="phrase">
+            <h3>The word leaves home</h3>
+            <p>A phrase born in one community — a joke, a greeting, a name for a feeling — appears in captions across the world. People repeat the sound. Fewer repeat the story of who made it sharp, tender, or sacred.</p>
+            <p class="manners">Netiquette: learn what it means at home before you wear it as a joke. If it names a people, a faith, or a struggle, it is not a costume.</p>
+          </article>
+          <article class="panel" data-panel="recipe">
+            <h3>The dish, without the day</h3>
+            <p>A family kitchen can teach another country. The video often keeps the ingredients and loses the reason: a fast, a feast, a harvest, a mourning. Then a stranger renames the dish and calls it new.</p>
+            <p class="manners">Netiquette: name the cuisine and the cook. If you change the dish, say that you changed it. Do not strip the holiday and keep only the sauce.</p>
+          </article>
+          <article class="panel" data-panel="melody">
+            <h3>The voice, farther than the city</h3>
+            <p>Streaming lets a song reach listeners who will never visit its city. That is cultural exchange at its most generous. Credit and payment do not always walk the road with the voice.</p>
+            <p class="manners">Netiquette: name the artist and link them. A ceremonial song is not raw material for a trend if the community has asked that it stay in place.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="exchange" data-chapter="Exchange">
+    <div class="inner">
+      <p class="kicker">An etiquette of contact</p>
+      <h2>Be a guest, not a collector</h2>
+      <div class="book">
+        <div class="page polite">
+          <h3>The polite guest</h3>
+          <ul>
+            <li><span>Names the people a custom comes from</span></li>
+            <li><span>Keeps the occasion, not only the image</span></li>
+            <li><span>Asks before recording a ceremony</span></li>
+            <li><span>Accepts a correction with thanks</span></li>
+          </ul>
+        </div>
+        <div class="page careless">
+          <h3>The careless guest</h3>
+          <ul>
+            <li><span>Takes the caption and drops the credit</span></li>
+            <li><span>Wears a holiday as a costume</span></li>
+            <li><span>Publishes what was meant to stay in the room</span></li>
+            <li><span>Argues with a community about its own meaning</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide plate" data-scene="opera" data-tone="trends" data-chapter="Trends">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">Second movement</p>
+      <div class="chapter-grid">
+        <p class="numeral">II</p>
+        <div>
+          <h2>How social media shapes cultural trends</h2>
+          <p class="epigraph">The feed is a public square with a curator that never sleeps, and never explains its taste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="trends" data-chapter="Trends">
+    <div class="inner">
+      <p class="kicker">Walk the five stops</p>
+      <h2>How a local act becomes a global look</h2>
+      <div class="railway" role="group" aria-label="Stages of a trend">
+        <div class="stop"><button class="step" data-step="1" aria-pressed="true">I</button><span>Local</span></div>
+        <div class="stop"><button class="step" data-step="2" aria-pressed="false">II</button><span>Frame</span></div>
+        <div class="stop"><button class="step" data-step="3" aria-pressed="false">III</button><span>Repeat</span></div>
+        <div class="stop"><button class="step" data-step="4" aria-pressed="false">IV</button><span>Product</span></div>
+        <div class="stop"><button class="step" data-step="5" aria-pressed="false">V</button><span>Origin</span></div>
+      </div>
+      <article class="step-panel is-on" data-step-panel="1">
+        <h3>A local practice</h3>
+        <p>It already belongs to someone: a dance from a neighborhood, a cut of cloth, a joke, a way of greeting. A feed can also carry a festival, a protest song, or a language lesson farther than a textbook. That reach is a gift. The next stops decide whether the gift stays honest.</p>
+      </article>
+      <article class="step-panel" data-step-panel="2">
+        <h3>A frame</h3>
+        <p>A creator films the clearest few seconds and writes a caption that strangers can copy. What does not fit the frame — the long ritual, the dialect, the reason — falls outside the shot.</p>
+      </article>
+      <article class="step-panel" data-step-panel="3">
+        <h3>A repeat</h3>
+        <p>The platform shows the clip to people who pause, replay, and imitate. Repetition makes a local act look universal. Soon it feels as if it came from nowhere, which means it came from everyone, which means it came from no one.</p>
+      </article>
+      <article class="step-panel" data-step-panel="4">
+        <h3>A product</h3>
+        <p>Shops, brands, and tutorials sell the look. The price tag often arrives before the history. A silhouette, a spice, or a step becomes a product line with the makers left outside the shop window.</p>
+      </article>
+      <article class="step-panel" data-step-panel="5">
+        <h3>The origin, kept or lost</h3>
+        <p>New audiences meet the copy first. Forgetting is the usual ending, not a required one. The origin survives when someone — often the presenter in a room like this — insists on saying the name, the place, and the people.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="trends" data-chapter="Trends">
+    <div class="inner">
+      <p class="kicker">What the feed prefers</p>
+      <h2>Four pressures on a culture</h2>
+      <div class="pressures">
+        <article class="pressure">
+          <h3>Visibility</h3>
+          <p>What can be filmed in a few seconds is what spreads. Quiet customs and long rites are harder to see, so they are treated as if they matter less.</p>
+        </article>
+        <article class="pressure">
+          <h3>Speed</h3>
+          <p>A practice that took a season can be copied in an afternoon. Speed rewards the surface: the step, the plate, the catchphrase.</p>
+        </article>
+        <article class="pressure">
+          <h3>Commerce</h3>
+          <p>When a trend sells, the look is adopted and the makers are dropped. Taste becomes a product line.</p>
+        </article>
+        <article class="pressure">
+          <h3>Identity</h3>
+          <p>People try cultures on as a way to be someone online. Trying on is not the same as belonging, and it is not permission.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide plate" data-scene="gallery" data-tone="heritage" data-chapter="Heritage">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="kicker">Third movement</p>
+      <div class="chapter-grid">
+        <p class="numeral">III</p>
+        <div>
+          <h2>The role of technology in preserving cultural heritage</h2>
+          <p class="epigraph">A file can keep a voice. It cannot, by itself, keep a people.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="heritage" data-chapter="Heritage">
+    <div class="inner">
+      <p class="kicker">Open one duty</p>
+      <h2>Record. Return. Respect.</h2>
+      <div class="duties" role="group" aria-label="Duties of digital heritage">
+        <button class="duty" data-duty="record" aria-pressed="true"><small>No. 01</small><strong>Record</strong><span>Make a faithful copy before loss.</span></button>
+        <button class="duty" data-duty="return" aria-pressed="false"><small>No. 02</small><strong>Return</strong><span>Give the copy back to its people.</span></button>
+        <button class="duty" data-duty="respect" aria-pressed="false"><small>No. 03</small><strong>Respect</strong><span>Leave closed what was not offered.</span></button>
+      </div>
+      <p class="duty-note is-on" data-duty-note="record">Scan the manuscript, record the elder, map the building. A good copy can outlive a fire, a flood, or a closed border. Recording is the part technology does best: it is patient, and it can be in many places at once.</p>
+      <p class="duty-note" data-duty-note="return">A file helps most when the people it came from can open it, teach with it, and correct it. An archive stored only in a distant capital is a copy without a home. Access is part of preservation.</p>
+      <p class="duty-note" data-duty-note="respect">Some knowledge is not for an open link: sacred songs, ceremonies, graves, and photographs that were never offered. The CARE principles for Indigenous data put community authority at the center — collective benefit, the right to control, responsibility, and ethics. Preservation includes the choice not to publish.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="heritage" data-chapter="Heritage">
+    <div class="inner">
+      <p class="kicker">Three keepers</p>
+      <h2>What has already been saved — and on whose terms</h2>
+      <div class="keepers">
+        <article class="keeper">
+          <div class="cat">Plate 01 · Stone</div>
+          <h3>Notre-Dame, measured</h3>
+          <p>Before the fire of 2019, art historian Andrew Tallon laser-scanned the cathedral. Those measurements became a reference for restoration. A building can be remembered in numbers as well as in stone.</p>
+        </article>
+        <article class="keeper">
+          <div class="cat">Plate 02 · Voice</div>
+          <h3>A language, still speaking</h3>
+          <p>Archives store words, songs, and the sound of an elder. The copy matters most when the community decides how it is used, and when children can still learn to answer in that language.</p>
+        </article>
+        <article class="keeper">
+          <div class="cat">Plate 03 · Object</div>
+          <h3>The gallery, opened</h3>
+          <p>Portals such as Europeana let a student far from a museum study an object in detail. Openness is a public good — and a poor fit for remains, sacred items, or images a community does not want displayed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="coda" data-chapter="The code">
+    <div class="inner">
+      <p class="kicker">What to carry out of the room</p>
+      <h2>A code of netiquette</h2>
+      <p class="lede">Six manners for exchange, for the feed, and for the archive.</p>
+      <ol class="rules">
+        <li><b>I</b> Name the source.</li>
+        <li><b>II</b> Carry the context with the picture.</li>
+        <li><b>III</b> Ask before you publish what is not yours.</li>
+        <li><b>IV</b> Pause before you amplify.</li>
+        <li><b>V</b> Let communities lead their own archives.</li>
+        <li><b>VI</b> Enter another culture as a guest.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="coda" data-chapter="Seminar">
+    <div class="inner">
+      <p class="kicker">Leave this slide up</p>
+      <h2>Questions for the room</h2>
+      <ol class="questions">
+        <li><b>01</b> What do you owe a culture when you share a piece of it?</li>
+        <li><b>02</b> When has a trend taught you something true — and when only a costume?</li>
+        <li><b>03</b> If a recording of your family went online, who should decide?</li>
+        <li><b>04</b> Which of the six rules would you keep, even when it costs you attention?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide plate" data-scene="house" data-tone="coda" data-chapter="Close">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="inner center">
+      <p class="kicker">To close</p>
+      <h2 class="display">Thank you</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="closing">Technology moves culture. Netiquette decides whether it arrives whole.</p>
+      <ul class="sources">
+        <li>S. Hambridge, RFC 1855, <em>Netiquette Guidelines</em>, 1995.</li>
+        <li>UNESCO, <em>Charter on the Preservation of Digital Heritage</em>, 2003.</li>
+        <li>Global Indigenous Data Alliance, <em>CARE Principles for Indigenous Data Governance</em>, 2019.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="dock">
+  <div class="ticks" id="ticks" role="tablist" aria-label="Slides"></div>
+  <div class="dock-row">
+    <button class="nav-btn" id="prev" type="button">Previous</button>
+    <button class="text-btn" id="open-contents" type="button">Contents</button>
+    <span class="chapter-name" id="chapter-name">Opening</span>
+    <button class="text-btn" id="fullscreen" type="button">Full screen</button>
+    <button class="nav-btn" id="next" type="button">Next</button>
+  </div>
+</div>
+
+<div class="contents" id="contents" hidden>
+  <div class="contents-card" role="dialog" aria-modal="true" aria-labelledby="contents-title">
+    <div class="contents-head">
+      <h2 id="contents-title">Index of leaves</h2>
+      <button class="text-btn" id="close-contents" type="button">Close</button>
+    </div>
+    <div id="index"></div>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    .slide { display: flex !important; height: auto; min-height: 100vh; }
+    .panel, .step-panel, .duty-note { display: block !important; }
+    .dock { display: none; }
+  </style>
+</noscript>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var index = 0;
+  var folio = document.getElementById("folio");
+  var chapterName = document.getElementById("chapter-name");
+  var live = document.getElementById("live");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var contents = document.getElementById("contents");
+  var ticks = document.getElementById("ticks");
+  var indexRoot = document.getElementById("index");
+
+  var groups = [
+    { label: "Opening", from: 0, to: 2 },
+    { label: "I · Exchange", from: 3, to: 6 },
+    { label: "II · Trends", from: 7, to: 9 },
+    { label: "III · Heritage", from: 10, to: 12 },
+    { label: "To close", from: 13, to: 15 }
+  ];
+
+  var titles = [
+    "Title plate",
+    "The word itself",
+    "Map of the lecture",
+    "Cultural exchange",
+    "The two roads",
+    "Three specimens",
+    "The guest",
+    "Cultural trends",
+    "How a trend is made",
+    "Four pressures",
+    "Cultural heritage",
+    "Record, return, respect",
+    "Three keepers",
+    "A code of netiquette",
+    "Questions for the room",
+    "Close"
+  ];
+
+  slides.forEach(function (slide, i) {
+    var button = document.createElement("button");
+    button.className = "tick" + (i === 3 || i === 7 || i === 10 || i === 13 ? " gap" : "");
+    button.type = "button";
+    button.dataset.go = String(i);
+    button.setAttribute("aria-label", "Leaf " + (i + 1) + ", " + titles[i]);
+    ticks.appendChild(button);
+  });
+
+  groups.forEach(function (group) {
+    var label = document.createElement("p");
+    label.className = "group-label";
+    label.textContent = group.label;
+    indexRoot.appendChild(label);
+    var list = document.createElement("ul");
+    list.className = "index-list";
+    for (var i = group.from; i <= group.to; i++) {
+      var item = document.createElement("li");
+      var button = document.createElement("button");
+      button.type = "button";
+      button.dataset.go = String(i);
+      button.innerHTML = "<span>" + titles[i] + "</span><em>" + String(i + 1).padStart(2, "0") + "</em>";
+      item.appendChild(button);
+      list.appendChild(item);
+    }
+    indexRoot.appendChild(list);
+  });
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function show(n) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (slide, i) {
+      var on = i === index;
+      slide.classList.toggle("is-active", on);
+      slide.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    var current = slides[index];
+    document.body.dataset.tone = current.dataset.tone || "opening";
+    folio.innerHTML = "Leaf <em>" + pad(index + 1) + "</em> / " + pad(slides.length);
+    chapterName.textContent = current.dataset.chapter || "";
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    Array.prototype.forEach.call(ticks.children, function (tick, i) {
+      if (i === index) tick.setAttribute("aria-current", "true");
+      else tick.removeAttribute("aria-current");
+    });
+    var heading = current.querySelector("h1, h2");
+    var label = heading ? heading.textContent.replace(/\s+/g, " ").trim() : titles[index];
+    live.textContent = "Leaf " + (index + 1) + " of " + slides.length + ". " + label;
+    document.title = label + " · Culture and Netiquette";
+    if (history.replaceState) history.replaceState(null, "", "#" + (index + 1));
+  }
+
+  function openContents() {
+    contents.hidden = false;
+    document.getElementById("close-contents").focus();
+  }
+  function closeContents() {
+    if (contents.hidden) return;
+    contents.hidden = true;
+    document.getElementById("open-contents").focus();
+  }
+
+  document.body.addEventListener("click", function (event) {
+    var go = event.target.closest("[data-go]");
+    if (go) {
+      show(Number(go.dataset.go));
+      closeContents();
+      return;
+    }
+    var spec = event.target.closest("[data-spec]");
+    if (spec) {
+      var root = spec.closest(".explore");
+      Array.prototype.forEach.call(root.querySelectorAll("[data-spec]"), function (button) {
+        button.setAttribute("aria-pressed", button === spec ? "true" : "false");
+      });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-panel]"), function (panel) {
+        panel.classList.toggle("is-on", panel.dataset.panel === spec.dataset.spec);
+      });
+      return;
+    }
+    var step = event.target.closest("[data-step]");
+    if (step) {
+      var slide = step.closest(".slide");
+      Array.prototype.forEach.call(slide.querySelectorAll("[data-step]"), function (button) {
+        button.setAttribute("aria-pressed", button === step ? "true" : "false");
+      });
+      Array.prototype.forEach.call(slide.querySelectorAll("[data-step-panel]"), function (panel) {
+        panel.classList.toggle("is-on", panel.dataset.stepPanel === step.dataset.step);
+      });
+      return;
+    }
+    var duty = event.target.closest("[data-duty]");
+    if (duty) {
+      var dutySlide = duty.closest(".slide");
+      Array.prototype.forEach.call(dutySlide.querySelectorAll("[data-duty]"), function (button) {
+        button.setAttribute("aria-pressed", button === duty ? "true" : "false");
+      });
+      Array.prototype.forEach.call(dutySlide.querySelectorAll("[data-duty-note]"), function (panel) {
+        panel.classList.toggle("is-on", panel.dataset.dutyNote === duty.dataset.duty);
+      });
+    }
+  });
+
+  prev.addEventListener("click", function () { show(index - 1); });
+  next.addEventListener("click", function () { show(index + 1); });
+  document.getElementById("open-contents").addEventListener("click", openContents);
+  document.getElementById("close-contents").addEventListener("click", closeContents);
+  contents.addEventListener("click", function (event) {
+    if (event.target === contents) closeContents();
+  });
+  document.getElementById("fullscreen").addEventListener("click", function () {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    var tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (event.key === "Escape") { closeContents(); return; }
+    if (event.key === "c" || event.key === "C") {
+      if (contents.hidden) openContents();
+      else closeContents();
+      return;
+    }
+    if (event.key === "f" || event.key === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+      return;
+    }
+    if (contents.hidden === false) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+      event.preventDefault();
+      show(index + 1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+      event.preventDefault();
+      show(index - 1);
+    } else if (event.key === "Home") {
+      show(0);
+    } else if (event.key === "End") {
+      show(slides.length - 1);
+    }
+  });
+
+  var fromHash = parseInt(String(location.hash).replace("#", ""), 10);
+  show(fromHash >= 1 && fromHash <= slides.length ? fromHash - 1 : 0);
+})();
+</script>
+</body>
+</html>
